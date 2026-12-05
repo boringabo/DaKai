@@ -10,6 +10,7 @@
 
 #include <JuceHeader.h>
 #include "PluginProcessor.h"
+#include "LookAndFeel/LookAndFeel.h"
 
 //==============================================================================
 /**
@@ -29,5 +30,12 @@ private:
     // access the processor object that created it.
     DaKaiAudioProcessor& audioProcessor;
 
+    juce::Slider inputGainSlider;
+    juce::Slider bitDepthSlider;
+    juce::Slider bandwidthSlider;
+    juce::Slider cutoffSlider;
+    juce::Slider outputGainSlider;
+    
+    mLookAndFeel lookAndFeel;
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (DaKaiAudioProcessorEditor)
 };

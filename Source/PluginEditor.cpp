@@ -13,28 +13,35 @@
 DaKaiAudioProcessorEditor::DaKaiAudioProcessorEditor (DaKaiAudioProcessor& p)
     : AudioProcessorEditor (&p), audioProcessor (p)
 {
+    inputGainSlider.setSliderStyle(juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
+    inputGainSlider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
+
+    addAndMakeVisible(inputGainSlider);
+    inputGainSlider.setLookAndFeel(&lookAndFeel);
+    addAndMakeVisible(bitDepthSlider);
+    addAndMakeVisible(bandwidthSlider);
+    addAndMakeVisible(cutoffSlider);
+    addAndMakeVisible(outputGainSlider);
+
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
-    setSize (400, 300);
+    setSize (600, 200);
 }
 
 DaKaiAudioProcessorEditor::~DaKaiAudioProcessorEditor()
 {
+    
+    inputGainSlider.setLookAndFeel(nullptr);
 }
 
 //==============================================================================
 void DaKaiAudioProcessorEditor::paint (juce::Graphics& g)
 {
-    // (Our component is opaque, so we must completely fill the background with a solid colour)
-    g.fillAll (getLookAndFeel().findColour (juce::ResizableWindow::backgroundColourId));
-
-    g.setColour (juce::Colours::white);
-    g.setFont (juce::FontOptions (15.0f));
-    g.drawFittedText ("Hello World!", getLocalBounds(), juce::Justification::centred, 1);
 }
 
 void DaKaiAudioProcessorEditor::resized()
 {
     // This is generally where you'll want to lay out the positions of any
     // subcomponents in your editor..
+    inputGainSlider.setBounds(10, 10, 100, 100);
 }

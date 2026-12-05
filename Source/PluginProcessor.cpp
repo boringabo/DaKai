@@ -240,8 +240,8 @@ bool DaKaiAudioProcessor::hasEditor() const
 
 juce::AudioProcessorEditor* DaKaiAudioProcessor::createEditor()
 {
-   return new juce::GenericAudioProcessorEditor (*this);
-   // return new DaKaiAudioProcessorEditor (*this);
+  // return new juce::GenericAudioProcessorEditor (*this);
+     return new DaKaiAudioProcessorEditor (*this);
 }
 
 //==============================================================================
