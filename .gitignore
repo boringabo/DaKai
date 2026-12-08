@@ -3,3 +3,4 @@ Builds/
 JuceLibraryCode/
 tags
 watch_tags.sh
+.clangd
