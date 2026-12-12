@@ -46,8 +46,11 @@ DaKaiAudioProcessorEditor::DaKaiAudioProcessorEditor (DaKaiAudioProcessor& p)
 
 DaKaiAudioProcessorEditor::~DaKaiAudioProcessorEditor()
 {
-    
     inputGainSlider.setLookAndFeel(nullptr);
+    bitDepthSlider.setLookAndFeel(nullptr);
+    bandwidthSlider.setLookAndFeel(nullptr);
+    cutoffSlider.setLookAndFeel(nullptr);
+    outputGainSlider.setLookAndFeel(nullptr);
 }
 
 //==============================================================================
@@ -59,7 +62,7 @@ void DaKaiAudioProcessorEditor::paint (juce::Graphics& g)
     g.setColour(akaiRed);
     g.fillRect(header);
 
-    auto boldTitle = juce::Font(juce::FontOptions("TT Bells", 32.0f, juce::Font::bold));
+    auto boldTitle = juce::Font(juce::FontOptions(32.0f, juce::Font::bold));
     g.setColour(juce::Colours::white);
     g.setFont(boldTitle);
     g.drawText("DAKAI", header, juce::Justification::centred);
