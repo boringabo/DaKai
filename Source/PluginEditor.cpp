@@ -89,6 +89,7 @@ void DaKaiAudioProcessorEditor::configureKnob(juce::Slider& slider, juce::Label&
 {
     slider.setSliderStyle(juce::Slider::SliderStyle::RotaryHorizontalVerticalDrag);
     slider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 76, 20);
+    slider.setTextBoxIsEditable(true);
     addAndMakeVisible(slider);
     slider.setLookAndFeel(&lookAndFeel);
 

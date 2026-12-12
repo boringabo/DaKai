@@ -6,6 +6,7 @@ namespace
     const juce::Colour labelBlue { 0xff2c5e8a };
     const juce::Colour chassisBeige { 0xffc8c2b6 };
     const juce::Colour akaiRed { 0xffc20439 };
+    const juce::Colour panelBlue { 0xff0c30e6 };
 }
 
 using namespace juce;
@@ -13,8 +14,32 @@ using namespace juce;
 class mLookAndFeel : public juce::LookAndFeel_V4
 {
     public:
-        mLookAndFeel() {};
+        mLookAndFeel() {
+      
+          // setColour(juce::Slider::textBoxTextColourId, juce::Colours::white);
+          // setColour(juce::Slider::textBoxBackgroundColourId, juce::Colour(panelBlue));
+
+        };
         ~mLookAndFeel() {};
+
+        juce::Label* createSliderTextBox(juce::Slider& slider) override
+        {
+            auto* label = LookAndFeel_V4::createSliderTextBox(slider);
+
+            auto tf = juce::Typeface::createSystemTypefaceFor(BinaryData::LiberationMonoRegular_ttf, BinaryData::LiberationMonoRegular_ttfSize);
+
+            label->setFont(juce::Font(juce::FontOptions(tf).withHeight(16.0f)));
+            label->setColour(juce::Label::textColourId, juce::Colours::white);
+            label->setColour(juce::Label::backgroundColourId, juce::Colour(panelBlue));
+            label->setColour(juce::Label::textWhenEditingColourId, juce::Colour(panelBlue));
+            label->setColour(juce::Label::backgroundWhenEditingColourId, juce::Colours::white);
+            label->setColour(juce::Label::outlineWhenEditingColourId, juce::Colours::white);
+            label->setColour(juce::TextEditor::highlightColourId, juce::Colours::white);
+            label->setColour(juce::TextEditor::highlightedTextColourId, juce::Colour(panelBlue));
+            label->setColour(juce::CaretComponent::caretColourId, juce::Colour(akaiRed));
+            label->setJustificationType(juce::Justification::centred);
+            return label;
+        };
 
 
     void drawRotarySlider (Graphics& g, int x, int y, int width, int height, float sliderPos,
@@ -24,7 +49,6 @@ class mLookAndFeel : public juce::LookAndFeel_V4
         auto center = bounds.getCentre();
         auto radius = jmin (bounds.getWidth(), bounds.getHeight()) / 2.0f;
         auto angle = rotaryStartAngle + sliderPos * (rotaryEndAngle - rotaryStartAngle);
-		
 		const int pointsNum = 21;
 		const float pointsRadius = radius * 0.05f;
 		const float ringRadius = radius - pointsRadius;
