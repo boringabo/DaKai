@@ -1,6 +1,13 @@
 #include <JuceHeader.h>
 
 
+namespace
+{
+    const juce::Colour labelBlue { 0xff2c5e8a };
+    const juce::Colour chassisBeige { 0xffc8c2b6 };
+    const juce::Colour akaiRed { 0xffc20439 };
+}
+
 using namespace juce;
 
 class mLookAndFeel : public juce::LookAndFeel_V4
@@ -18,17 +25,7 @@ class mLookAndFeel : public juce::LookAndFeel_V4
         auto radius = jmin (bounds.getWidth(), bounds.getHeight()) / 2.0f;
         auto angle = rotaryStartAngle + sliderPos * (rotaryEndAngle - rotaryStartAngle);
 		
-       // g.setColour(juce::Colour(0xff36352e));
-       // g.fillEllipse(width*0.1, height*0.1, width*0.8, height*0.8);
-
-		//g.setColour(juce::Colour(0xff959189));
-		//g.fillEllipse(width*0.15, height*0.15, width*0.7, height*0.7);
-
-		//g.setColour(juce::Colour(0xffbcbcbc));
-		//g.fillEllipse(width*0.22, height*0.22, width*0.55, height*0.55);
-        
-
-		const int pointsNum = 11;
+		const int pointsNum = 21;
 		const float pointsRadius = radius * 0.05f;
 		const float ringRadius = radius - pointsRadius;
 
@@ -38,7 +35,7 @@ class mLookAndFeel : public juce::LookAndFeel_V4
 			const auto dotCenter = center.getPointOnCircumference(ringRadius, dotAngle);
 			const bool active = sliderPos > 0.0f && sliderPos >= proportion - 0.0001;
 			
-			g.setColour(juce::Colour(active ? 0xfff77057 : 0xffbcbcbc));
+			g.setColour(juce::Colour(active ? labelBlue : juce::Colours::white));
 			g.fillEllipse(juce::Rectangle<float>(pointsRadius * 2.0f, pointsRadius * 2.0f).withCentre(dotCenter));
 		}	
 
@@ -52,7 +49,7 @@ class mLookAndFeel : public juce::LookAndFeel_V4
 		fillCircle(radius * 0.45f, juce::Colour(0xffbcbcbc));
 
         juce::Point<float> knobMark(center.x + radius * 0.8 * sinf(angle), (center.y - radius * 0.8 * cosf(angle)));
-        g.setColour(juce::Colour(0xfff77057));
+        g.setColour(juce::Colour(akaiRed));
         g.drawLine({center, knobMark}, 9.0f);
     }
     private:

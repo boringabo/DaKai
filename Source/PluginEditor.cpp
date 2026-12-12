@@ -10,10 +10,12 @@
 #include "PluginEditor.h"
 
 
-namespace
-{
-    const juce::Colour labelBlue { 0xff3540f5 };
-}
+// namespace
+// {
+//     const juce::Colour labelBlue { 0xff2c5e8a };
+//     const juce::Colour chassisBeige { 0xffc8c2b6 };
+//     const juce::Colour akaiRed { 0xffc20439 };
+// }
 
 //==============================================================================
 DaKaiAudioProcessorEditor::DaKaiAudioProcessorEditor (DaKaiAudioProcessor& p)
@@ -51,22 +53,33 @@ DaKaiAudioProcessorEditor::~DaKaiAudioProcessorEditor()
 //==============================================================================
 void DaKaiAudioProcessorEditor::paint (juce::Graphics& g)
 {
+    g.fillAll(chassisBeige);
+
+    juce::Rectangle<int> header { 0, 0, getWidth(), 50 };
+    g.setColour(akaiRed);
+    g.fillRect(header);
+
+    auto boldTitle = juce::Font(juce::FontOptions("TT Bells", 32.0f, juce::Font::bold));
+    g.setColour(juce::Colours::white);
+    g.setFont(boldTitle);
+    g.drawText("DAKAI", header, juce::Justification::centred);
+    
 }
 
 void DaKaiAudioProcessorEditor::resized()
 {
     // This is generally where you'll want to lay out the positions of any
     // subcomponents in your editor..
-    inputGainSlider.setBounds(10, 50, 100, 100);
-    inputGainLabel.setBounds(10, 10, 100, 50);
-    bitDepthSlider.setBounds(120, 50, 100, 100);
-    bitDepthLabel.setBounds(120, 10, 100, 50);
-    bandwidthSlider.setBounds(230, 50, 100, 100);
-    bandwidthLabel.setBounds(230, 10, 100, 50);
-    cutoffSlider.setBounds(340, 50, 100, 100);
-    cutoffLabel.setBounds(340, 10, 100, 50);
-    outputGainSlider.setBounds(450, 50, 100, 100);
-    outputGainLabel.setBounds(450, 10, 100, 50);
+    inputGainSlider.setBounds(30, 60, 100, 100);
+    inputGainLabel.setBounds(30, 150, 100, 50);
+    bitDepthSlider.setBounds(140, 60, 100, 100);
+    bitDepthLabel.setBounds(140, 150, 100, 50);
+    bandwidthSlider.setBounds(250, 60, 100, 100);
+    bandwidthLabel.setBounds(250, 150, 100, 50);
+    cutoffSlider.setBounds(360, 60, 100, 100);
+    cutoffLabel.setBounds(360, 150, 100, 50);
+    outputGainSlider.setBounds(470, 60, 100, 100);
+    outputGainLabel.setBounds(470, 150, 100, 50);
 }
 
 void DaKaiAudioProcessorEditor::configureKnob(juce::Slider& slider, juce::Label& label, const juce::String& labelText)
@@ -76,9 +89,11 @@ void DaKaiAudioProcessorEditor::configureKnob(juce::Slider& slider, juce::Label&
     addAndMakeVisible(slider);
     slider.setLookAndFeel(&lookAndFeel);
 
+    auto monoFont = juce::Font(juce::FontOptions("Liberation Mono", 16.0f, juce::Font::bold));
+
     label.setText(labelText, juce::dontSendNotification);
     label.setJustificationType(juce::Justification::centred);
     label.setColour(juce::Label::textColourId, labelBlue);
-    label.setFont (juce::Font (juce::Font::getDefaultMonospacedFontName(), 16.0f, juce::Font::bold));
+    label.setFont(monoFont);
     addAndMakeVisible(label);
 }
